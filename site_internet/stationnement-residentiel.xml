@@ -48,7 +48,7 @@
             </layer>	
 		
 		<layer
-                id="stationnement_payant_extension"
+                id="stationnement_payant"
                 name="Extension du stationnement payant à venir"
                 type="wms"
                 url="https://public.sig.rennesmetropole.fr/geoserver/trp_statio/ows"
