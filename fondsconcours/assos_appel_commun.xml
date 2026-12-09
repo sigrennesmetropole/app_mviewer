@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <config>
     <application
-        title="Appel à commun - soutien aux associations"
+        title="Appel à commun - soutien aux associations v2"
         logo="apps/public/img/logo/logo_mviewer_transp.png"
         favicon="https://public.sig.rennesmetropole.fr/ressources/img/mviewer/favicon_gris.png"
         titlehelp="À propos des cartes thématiques"
@@ -29,65 +29,50 @@
 
     <themes mini="true" legendmini="false">
         <theme id="theme-202312191516" name="Projets du dispositif" collapsed="true" icon="fas fa-users">
-            <layer
-                id="asso_appel_commun"
-                name="Projets bénéficiant d'appel à commun"
-                type="wms"
-                url="https://public.sig.rennesmetropole.fr/geoserver/eq_autres/ows"
-                visible="true"
-                infoformat="application/vnd.ogc.gml"
-                attributefilter="true" attributefield="edition" attributevalues="2022,2023" attributelabel="Année du dispositif" attributeoperator="=" attributefilterenabled="true"
-                customcontrol="true"
-                customcontrolpath="apps/fondsconcours/controls"
-                metadata="undefined"
-                metadata-csw="https://public.sig.rennesmetropole.fr/geonetwork/srv/fre/catalog.search#/metadata/46a39b8c-5ec4-449a-bfe1-8410d0b76c84"
-                queryable="true"
-                featurecount="10"
-                expanded="true"
-                infopanel="right-panel">
-                <template url="apps/fondsconcours/templates/asso_appel_commun.mst"></template>
-            </layer>
-            
-            <!--<layer
-                id="asso_appel_commun"
-                name="Projets bénéficiant d'appel commun"
-                type="wms"
-                url="https://public.sig.rennesmetropole.fr/geoserver/eq_autres/ows"
-                visible="true"
-                infoformat="application/vnd.ogc.gml"
-                sld="https://public.sig.rennesmetropole.fr/ressources/img/mviewer/sld/sites_organisme_bleu.sld"
-                legendurl="apps/site_internet/img/legend/leg_marker_bleu.svg"
-                customcontrol="true"
-                customcontrolpath="apps/fondsconcours/controls"
-                metadata="undefined"
-                metadata-csw="https://public.sig.rennesmetropole.fr/geonetwork/srv/fre/catalog.search#/metadata/46a39b8c-5ec4-449a-bfe1-8410d0b76c84"
-                queryable="true"
-                featurecount="5"
-                infopanel="right-panel">
-                <template url="apps/fondsconcours/templates/asso_appel_commun.mst"></template>
-            </layer>
-            -->
-            <!-- COUCHE WFS
-            <layer
-                id="asso_appel_commun"
-                name="Projets bénéficiant d'appel commun"
-                type="customlayer"
-                url="apps/fondsconcours/customlayers/asso_appel_commun.js"
-                visible="true"
-                tooltip="false"
-                tooltipenabled="false"
-                tooltipcontent=""
-                infoformat="application/vnd.ogc.gml"
-                legendurl="apps/site_internet/img/legend/leg_marker_bleu.svg"
-                customcontrol="false"
-                customcontrolpath="apps/fondsconcours/controls"
-                metadata="undefined"
-                metadata-csw="https://public.sig.rennesmetropole.fr/geonetwork/srv/fre/catalog.search#/metadata/46a39b8c-5ec4-449a-bfe1-8410d0b76c84"
-                queryable="true"
-                featurecount="5"
-                infopanel="right-panel">
-            </layer>
-            -->
+
+<layer
+    id="asso_appel_commun"
+    name="Projets bénéficiant d'appel à commun"
+    type="wms"
+    url="https://public.sig.rennesmetropole.fr/geoserver/eq_autres/ows"
+    visible="true"
+    infoformat="application/vnd.ogc.gml"
+    customcontrol="true"
+    customcontrolpath="apps/site_internet/customcontrols"
+    metadata="undefined"
+    metadata-csw="https://public.sig.rennesmetropole.fr/geonetwork/srv/fre/catalog.search#/metadata/46a39b8c-5ec4-449a-bfe1-8410d0b76c84"
+    queryable="true"
+    featurecount="10"
+    expanded="true"
+    infopanel="right-panel">
+
+    <ccfilters logicaloperator="and" nofilterlabel="Toutes" default="true">
+
+        <filter
+            label="Année du dispositif"
+            field="edition"
+            values="2021,2022,2023,2024,2025,2026,2027,2028,2029"
+            multiselection="true" />
+
+        <filter
+            label="Commune"
+            field="nom_commune"
+            values="Acigné,Betton,Bourgbarré,Bruz,Brécé,Bécherel,Cesson-Sévigné,Chantepie,Chartres-de-Bretagne,Chavagne,Chevaigné,Cintré,Clayes,Corps-Nuds,Gévezé,L'Hermitage,La Chapelle-Chaussée,La Chapelle-des-Fougeretz,La Chapelle-Thouarault,Laillé,Langan,Le Rheu,Le Verger,Miniac-sous-Bécherel,Montgermont,Mordelles,Nouvoitou,Noyal-Châtillon-sur-Seiche,Orgères,Pacé,Parthenay-de-Bretagne,Pont-Péan,Rennes,Romillé,Saint-Armel,Saint-Erblon,Saint-Gilles,Saint-Grégoire,Saint-Jacques-de-la-Lande,Saint-Sulpice-la-Forêt,Thorigné-Fouillard,Vern-sur-Seiche,Vezin-le-Coquet"
+            multiselection="true" />
+
+        <filter
+            label="Thématique"
+            field="domaine"
+            values="Accéder à une alimentation saine et durable, Accès à l'alimentation, Accès aux droits, Accès aux droits des personnes non nationales, Accès aux droits et citoyenneté des personnes non nationales, Accès aux droits généraliste, Aîné.es, Cohabitation intergénérationnelle, Développer la diversité culturelle, Egalité, Egalité de genre, Faciliter l'accès aux droits, Favoriser l'égalité de genre, Inclusion, Innovation sociale, Intégrer les personnes exilées, Interculturalité, Lutte contre la précarité, Lutte contre les discriminations, Lutter contre l'isolement, Multiple, Prévenir l'isolement, Prévention et lutte contre l'isolement des aîné.e.s"
+            multiselection="true" />
+
+    </ccfilters>
+
+    <template url="apps/fondsconcours/templates/asso_appel_commun.mst"></template>
+
+</layer>
+
+           
         </theme>
         
     </themes>
