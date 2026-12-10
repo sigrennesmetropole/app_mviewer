@@ -9,6 +9,8 @@
             {{#subvention}}<span class='rm-popup-label'> MONTANT ATTRIBUÉ :</span> <span class='rm-large-number'>{{{subvention}}}</span> €<br/>{{/subvention}}
             
             {{#comm_beneficiaire}}<span class='rm-popup-label'> COMMUNES BÉNÉFICIAIRES :</span> {{{comm_beneficiaire}}} <br/>{{/comm_beneficiaire}}
+
+            {{#rayon}}<span class='rm-popup-label'> PROJET A RAYONNEMENT METROPOLITAIN :</span> {{{rayon}}} <br/>{{/rayon}}
             
         </p>
     </li>
