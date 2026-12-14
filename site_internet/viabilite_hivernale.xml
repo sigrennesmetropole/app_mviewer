@@ -1,0 +1,133 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  ============================================================================
+    Nom du fichier    : viabilite_hivernale.xml
+    Objet             : Affichage des niveaux de service de la viabilité
+                        hivernale sur le réseau viaire de Rennes Métropole
+
+    Référent technique : Arnaud LECLERE - SDTIG unité AM
+    Donneur d'ordre    : Isabelle Perrot
+  ============================================================================
+  Historique des versions :
+  14/12/2026 | Arnaud LECLERE | Version initiale
+  14/12/2026 | Arnaud LECLERE | Ajout infobulle nom_voie
+  ============================================================================
+-->
+<config>
+	<application title="Viabilite hivernale"
+	             logo="apps/public/img/logo/logo_mviewer_transp.png"
+	             favicon="https://public.sig.rennesmetropole.fr/ressources/img/mviewer/favicon_gris.png"
+	             titlehelp="À propos des cartes thématiques"
+	             help="apps/site_internet/html/site_internet_help.html"
+	             showhelp="false"
+	             exportpng="false"
+	             style="apps/site_internet/css/site_internet_gris.css"
+	             measuretools="false"
+	             togglealllayersfromtheme="false"
+	             templaterightinfopanel="allintabs"
+	             sortlayersinfopanel="toc"/>
+	<mapoptions maxzoom="22"
+	            minzoom="11"
+	            projection="EPSG:3857"
+	            center="-185600.24433942206,6125077.984905125"
+	            zoom="13"/>
+	<baselayers style="default">
+		<baselayer visible="true"
+		           id="pvci_nb"
+		           thumbgallery="apps/public/img/basemap/pvcinb.jpg"
+		           title="Rennes Metropole"
+		           label="Plan de ville gris"
+		           type="WMTS"
+		           url="https://public.sig.rennesmetropole.fr/geowebcache/service/wmts?"
+		           layers="ref_fonds:pvci_nb"
+		           format="image/png"
+		           style="_null"
+		           matrixset="EPSG:3857"
+		           fromcapacity="false"
+		           attribution="&lt;a href=&quot;https://public.sig.rennesmetropole.fr/geonetwork/srv/fre/catalog.search#/home&quot; target=&quot;_blank&quot;&gt;Rennes Métropole&lt;/a&gt;">
+        </baselayer>
+		<baselayer visible="false"
+		           id="pvcicouleur"
+		           thumbgallery="apps/public/img/basemap/pvci.jpg"
+		           title="Rennes Metropole"
+		           label="Plan de ville couleur"
+		           type="WMTS"
+		           url="https://public.sig.rennesmetropole.fr/geowebcache/service/wmts?"
+		           layers="ref_fonds:pvci"
+		           format="image/png"
+		           style="_null"
+		           matrixset="EPSG:3857"
+		           fromcapacity="false"
+		           attribution="&lt;a href=&quot;https://public.sig.rennesmetropole.fr/geonetwork/srv/fre/catalog.search#/home&quot; target=&quot;_blank&quot;&gt;Rennes Métropole&lt;/a&gt;">
+        </baselayer>
+		<baselayer visible="false"
+		           id="pvcisimplegris"
+		           thumbgallery="apps/public/img/basemap/pvcisimple.jpg"
+		           title="Rennes Metropole"
+		           label="Plan de ville simple gris"
+		           type="WMTS"
+		           url="https://public.sig.rennesmetropole.fr/geowebcache/service/wmts?"
+		           layers="ref_fonds:pvci_simple_gris"
+		           format="image/png"
+		           style="_null"
+		           matrixset="EPSG:3857"
+		           fromcapacity="false"
+		           attribution="&lt;a href=&quot;https://public.sig.rennesmetropole.fr/geonetwork/srv/fre/catalog.search#/home&quot; target=&quot;_blank&quot;&gt;Rennes Métropole&lt;/a&gt;">
+        </baselayer>
+	</baselayers>
+	<extensions>
+		<extension type="component"
+		           id="GUICustom"
+		           path="apps/public/addons"/>
+		<extension type="javascript"
+		           src="apps/public/addons/addOrthophotoBaselayer.js"
+		           visible="false"/>
+		<extension type="component"
+		           id="accessibilite"
+		           path="apps/public/addons"/>
+		<extension type="component"
+		           id="searchRM"
+		           path="apps/public/addons"
+		           configFile="/apps/public/addons/searchRM/conf/searchConf_RVA_adresses_voies.json"/>
+	</extensions>
+	<themes mini="true"
+	        legendmini="true">
+		<theme id="theme-20180827150815"
+		       name="Réseau viaire de Rennes Métropole"
+		       collapsed="true"
+		       icon="fas fa-map-marked-alt">
+			   
+			<!-- Couche WMS : affichage cartographique -->
+			<layer id="trp_rout:v_voirie_circuit_vh"
+			       name="Viabilité Hivernale (VH) sur Rennes Métropole"
+			       type="wms"
+			       url="https://public.sig.rennesmetropole.fr/geoserver/ows"
+			       tiled="true"
+			       visible="true"
+			       style="trp_rout:v_voirie_circuit_vh_niveau"
+			       dynamiclegend="false"
+			   
+			       showintoc="true"
+			       expanded="false"
+			       infoformat="application/vnd.ogc.gml"
+			       queryable="true"
+			       metadata="https://public.sig.rennesmetropole.fr/geonetwork/srv/fre/catalog.search#/metadata/9ba586cd-0573-46fe-8de3-9043604de35a">
+				<template url="apps/site_internet/templates/viabilite_hivernale.mst"/>
+			</layer>
+			
+			<!-- Couche WFS technique pour les infobulles -->
+			<layer id="vh_hover"
+			       name="Infobulle - Nom de voie"
+			       type="customlayer"
+			       url="apps/site_internet/customlayer/vh_hover.js"
+			       visible="true"
+			       showintoc="false"
+			       tooltip="true"
+			       tooltipenabled="true"
+			       tooltipcontent="{{nom_voie}}"
+			       nohighlight="true"
+			       queryable="false">
+          </layer>
+		</theme>
+	</themes>
+</config>

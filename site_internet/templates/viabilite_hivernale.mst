@@ -1,0 +1,79 @@
+
+{{#features}}
+<li class="item">
+
+    <h5 class="rm-popup-title-feature">
+        {{#nom_voie}}
+            {{nom_voie}}
+        {{/nom_voie}}
+        {{^nom_voie}}
+            Tronçon de voirie
+        {{/nom_voie}}
+    </h5>
+</br>
+    <!-- IDENTIFICATION DU TRONCON -->
+    <div class="mviewer-organisme-section">
+        <h6 style="font-weight: bold; text-decoration: underline;">Identification du tronçon</h6>
+
+        {{#nom_voie}}
+        <p>Nom de la voie : {{nom_voie}}</p>
+        {{/nom_voie}}
+
+        {{#nom_commune}}
+        <p>Commune : {{nom_commune}}</p>
+        {{/nom_commune}}
+
+        {{#code_insee}}
+        <p>Code INSEE : {{code_insee}}</p>
+        {{/code_insee}}
+
+        {{#id_troncon}}
+        <p>Identifiant du tronçon : {{id_troncon}}</p>
+        {{/id_troncon}}
+
+        {{#longueur}}
+        <p>Longueur : {{longueur}} m</p>
+        {{/longueur}}
+    </div>
+
+    <!-- GESTION ET NIVEAU DE SERVICE -->
+    <div class="mviewer-organisme-section">
+        <h6 style="font-weight: bold; text-decoration: underline;">Gestion et niveau de service</h6>
+
+        {{#domaine}}
+        <p>Domaine : {{domaine}}</p>
+        {{/domaine}}
+
+        {{#gestionnaire}}
+        <p>Gestionnaire : {{gestionnaire}}</p>
+        {{/gestionnaire}}
+
+        {{#niveau_service}}
+        <p>Niveau de service : {{niveau_service}}</p>
+        {{/niveau_service}}
+
+        {{#circuit}}
+        <p>Circuit : {{circuit}}</p>
+        {{/circuit}}
+
+        {{#statut}}
+        <p>Statut : {{statut}}</p>
+        {{/statut}}
+    </div>
+
+    <!-- INFORMATIONS COMPLEMENTAIRES -->
+    <div class="mviewer-organisme-section">
+        <h6 style="font-weight: bold; text-decoration: underline;">Informations complémentaires</h6>
+
+        {{#hors_rm}}
+        <p>Hors Rennes Métropole : {{hors_rm}}</p>
+        {{/hors_rm}}
+
+        {{#en_zone_agglo}}
+        <p>En zone agglomérée : {{en_zone_agglo}}</p>
+        {{/en_zone_agglo}}
+
+    </div>
+
+</li>
+{{/features}}
