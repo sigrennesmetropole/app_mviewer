@@ -1,5 +1,3 @@
-// Modifier assos_appel_commun par l'id de votre couche
-
 mviewer.customControls.asso_appel_commun = (function () {
 
     const _idlayer = "asso_appel_commun";
