@@ -1,14 +1,38 @@
-
 <div class="form cql-filter-list">
-
-    <label>Filtre sur 3 champs</label>
-
-    <div class="filter-help" id="aide-filtre">
-        Maintenir la touche <strong>Ctrl</strong>
+	<label>Filtre sur 3 champs</label>
+	<div class="filter-help" id="aide-filtre">
+        Maintenir la touche		<strong>Ctrl</strong>
         enfoncée pour sélectionner plusieurs valeurs.
-    </div>
+	</div>
+	<style>
+        /* ==================================
+           REDUCTION ESPACEMENT ENTRE BOUTONS
+           ================================== */
 
-    <style>
+        /* Bouton Réinitialiser les filtres */
+        #layers-container .form.cql-filter-list .form-group.text-center {
+            margin: 0 !important;
+            padding: 0 !important;
+        }
+
+        /** Conteneur du bouton Voir les projets */
+        #asso-list-controls {
+            margin: 0 !important;
+            padding: 0 !important;
+        }
+
+        /* Bouton Voir les projets correspondants */
+        #asso-show-results {
+            margin: 0 !important;
+            padding: 5px 8px !important;
+            line-height: 1.2 !important;
+        }
+
+        /* Espacement général entre les éléments */
+            .form.cql-filter-list {
+            padding-bottom: 4px !important;
+        }
+
         /* CONTENEUR PRINCIPAL */
         .form.cql-filter-list {
             border: 2px dashed gray;
@@ -75,7 +99,10 @@
             line-height: 1.3;
         }
 
-        /* FENETRE MODALE */
+        /* ==================================
+           FENETRE MODALE - FORMAT COMPACT
+           ================================== */
+
         #asso-results-modal {
             position: fixed;
             inset: 0;
@@ -83,7 +110,7 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            padding: 20px;
+            padding: 15px;
             background: rgba(0, 0, 0, 0.65);
             box-sizing: border-box;
         }
@@ -92,17 +119,22 @@
             display: none !important;
         }
 
-        /* CONTENU DE LA FENETRE */
+        /* DIMENSIONS DE LA FENETRE */
         .asso-modal-dialog {
             display: flex;
             flex-direction: column;
-            width: 100%;
-            max-width: 900px;
-            max-height: 90vh;
+
+            width: 850px !important;
+            max-width: calc(100vw - 40px) !important;
+
+            height: auto;
+            max-height: 75vh !important;
+
             background: #fff;
             border-radius: 6px;
             box-shadow: 0 5px 25px rgba(0, 0, 0, 0.35);
             overflow: hidden;
+            box-sizing: border-box;
         }
 
         /* EN-TETE */
@@ -110,14 +142,15 @@
             display: flex;
             align-items: center;
             justify-content: space-between;
-            padding: 15px 20px;
-            background: #387c65;
+            padding: 9px 16px;
+            background: #56B4E9;
             color: #fff;
+            flex-shrink: 0;
         }
 
         .asso-modal-header h2 {
             margin: 0;
-            font-size: 19px;
+            font-size: 16px;
             font-weight: bold;
         }
 
@@ -125,7 +158,7 @@
             border: none;
             background: transparent;
             color: #fff;
-            font-size: 27px;
+            font-size: 20px;
             line-height: 1;
             cursor: pointer;
             padding: 2px 8px;
@@ -139,10 +172,18 @@
 
         /* CORPS DE LA FENETRE */
         .asso-modal-body {
-            padding: 20px;
+            padding: 12px 18px;
             overflow-y: auto;
+            overflow-x: hidden;
             flex: 1 1 auto;
             min-height: 0;
+        }
+
+        /* TEXTE DE PRESENTATION */
+        #asso-modal-description {
+            margin: 5px 0 12px 0;
+            font-size: 14px;
+            line-height: 1.4;
         }
 
         /* LISTE DES PROJETS */
@@ -159,13 +200,14 @@
 
         #asso-results-list .results-title {
             font-weight: bold;
-            margin-bottom: 12px;
-            font-size: 16px;
+            margin-bottom: 8px;
+            font-size: 14px;
         }
 
+        /* ESPACEMENT ENTRE LES PROJETS */
         #asso-results-content .asso-project,
         #asso-selection-panel .asso-project {
-            padding: 12px 8px;
+            padding: 7px 8px;
             border-bottom: 1px solid #ddd;
             font-size: 14px;
             overflow-wrap: anywhere;
@@ -178,35 +220,35 @@
         #asso-results-content .asso-project strong,
         #asso-selection-panel .asso-project strong {
             display: block;
-            color: #387c65;
-            margin-bottom: 4px;
+            color: #56B4E9;
+            margin-bottom: 3px;
         }
 
         .asso-project-detail {
-            font-size: 12px;
+            font-size: 14px;
             color: #555;
-            margin-top: 3px;
-            margin-bottom: 5px;
+            margin-top: 2px;
+            margin-bottom: 3px;
         }
 
         /* SELECTION PERSONNELLE */
         #asso-selection-panel {
-            margin-top: 25px;
-            padding-top: 18px;
+            margin-top: 8px;
+            padding-top: 8px;
             border-top: 2px solid #d5dadd;
         }
 
         #asso-selection-panel .results-title {
             font-weight: bold;
-            font-size: 16px;
-            margin-bottom: 12px;
+            font-size: 14px;
+            margin-bottom: 8px;
         }
 
         .asso-selection-actions {
             display: flex;
             flex-wrap: wrap;
-            gap: 8px;
-            margin-top: 15px;
+            gap: 6px;
+            margin-top: 8px;
         }
 
         .asso-selection-empty {
@@ -214,112 +256,81 @@
             font-style: italic;
         }
 
+        /* BOUTONS DE SELECTION DES PROJETS */
+        #asso-selection-panel button,
+        #asso-results-content button {
+            font-size: 14px !important;
+            padding: 5px 10px !important;
+            min-height: 30px;
+            width: auto;
+        }
+
         /* ADAPTATION PETITS ECRANS */
         @media (max-width: 600px) {
+
             #asso-results-modal {
                 padding: 8px;
             }
 
             .asso-modal-dialog {
-                max-height: 95vh;
+                width: 100% !important;
+                max-width: 100% !important;
+                max-height: 90vh !important;
             }
 
             .asso-modal-header {
-                padding: 12px;
+                padding: 10px 12px;
             }
 
             .asso-modal-body {
-                padding: 12px;
+                padding: 10px 12px;
             }
 
             .asso-modal-header h2 {
-                font-size: 16px;
+                font-size: 14px;
             }
         }
-    </style>
 
-    <!-- BOUTON D'OUVERTURE DE LA FENETRE -->
-    <div id="asso-list-controls">
-
-        <button
-            type="button"
-            id="asso-show-results"
-            class="btn btn-default btn-block"
-            aria-haspopup="dialog"
-            aria-controls="asso-results-modal"
-            aria-expanded="false"
-            onclick="mviewer.customControls.asso_appel_commun.toggleResults();">
-
-            <i class="fas fa-list" aria-hidden="true"></i>
+	</style>
+	<!-- BOUTON D'OUVERTURE DE LA FENETRE -->
+	<div id="asso-list-controls">
+		<button type="button" id="asso-show-results" class="btn btn-default btn-block" aria-haspopup="dialog" aria-controls="asso-results-modal" aria-expanded="false" onclick="mviewer.customControls.asso_appel_commun.toggleResults();">
+			<i class="fas fa-list" aria-hidden="true"/>
             Voir les projets correspondants
-
-        </button>
-
-    </div>
-
+		</button>
+	</div>
 </div>
-
 <!-- FENETRE MODALE DES PROJETS -->
-<div
-    id="asso-results-modal"
-    role="dialog"
-    aria-modal="true"
-    aria-labelledby="asso-modal-title"
-    aria-describedby="asso-modal-description"
-    hidden>
-
-    <div class="asso-modal-dialog">
-
-        <!-- EN-TETE -->
-        <div class="asso-modal-header">
-
-            <h2 id="asso-modal-title">
+<div id="asso-results-modal" role="dialog" aria-modal="true" aria-labelledby="asso-modal-title" aria-describedby="asso-modal-description" hidden>
+<div class="asso-modal-dialog">
+	<!-- EN-TETE -->
+	<div class="asso-modal-header">
+		<h2 id="asso-modal-title">
                 Liste des projets
-            </h2>
-
-            <button
-                type="button"
-                id="asso-close-results"
-                aria-label="Fermer la liste des projets"
-                onclick="mviewer.customControls.asso_appel_commun.closeResults();">
-
-                <span aria-hidden="true">&times;</span>
-
-            </button>
-
-        </div>
-
-        <!-- CONTENU -->
-        <div class="asso-modal-body">
-
-            <p id="asso-modal-description">
+		</h2>
+		<button type="button" id="asso-close-results" aria-label="Fermer la liste des projets" onclick="mviewer.customControls.asso_appel_commun.closeResults();">
+			<span aria-hidden="true">&times;</span>
+		</button>
+	</div>
+	<!-- CONTENU -->
+	<div class="asso-modal-body">
+		<p id="asso-modal-description">
                 Retrouvez les projets correspondant aux filtres sélectionnés
                 et constituez votre propre sélection.
-            </p>
-
-            <div id="asso-results-list">
-
-                <div class="results-title">
+		</p>
+		<div id="asso-results-list">
+			<div class="results-title">
                     Projets correspondants
-                </div>
-
-                <div
-                    id="asso-results-content"
-                    aria-live="polite"
-                    aria-busy="false">
+			</div>
+			<div id="asso-results-content" aria-live="polite" aria-busy="false">
 
                     Chargement...
 
-                </div>
-
-            </div>
-
-        </div>
-
-    </div>
-
+			</div>
+		</div>
+	</div>
 </div>
-
+</div>
 <style>
     /* FIX BUG AFFICHAGE GROSSE LEGENDE */
     span.text-big-legend {

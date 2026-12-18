@@ -1,3 +1,4 @@
+
 mviewer.customControls.asso_appel_commun = (function () {
 
     const _idlayer = "asso_appel_commun";
@@ -17,19 +18,14 @@ mviewer.customControls.asso_appel_commun = (function () {
 
     function updateResultCount() {
 
-        const countElement = document.getElementById(
-            "asso-result-count"
-        );
-
+        const countElement = document.getElementById("asso-result-count");
         if (!countElement) return;
 
         const source = _layer.layer.getSource();
         const params = source.getParams();
         const layerName = params.LAYERS;
 
-        const sourceUrls = source.getUrls
-            ? source.getUrls()
-            : null;
+        const sourceUrls = source.getUrls ? source.getUrls() : null;
 
         const serviceUrl = sourceUrls && sourceUrls.length
             ? sourceUrls[0]
@@ -41,7 +37,6 @@ mviewer.customControls.asso_appel_commun = (function () {
         }
 
         const requestId = ++countRequestId;
-
         countElement.textContent = "...";
 
         const url = new URL(serviceUrl, window.location.href);
@@ -60,11 +55,9 @@ mviewer.customControls.asso_appel_commun = (function () {
 
         fetch(url.origin + url.pathname + "?" + wfsParams.toString())
             .then(response => {
-
                 if (!response.ok) {
                     throw new Error("Erreur HTTP " + response.status);
                 }
-
                 return response.text();
             })
             .then(xml => {
@@ -85,25 +78,17 @@ mviewer.customControls.asso_appel_commun = (function () {
                         "http://www.opengis.net/wfs/2.0",
                         "FeatureCollection"
                     )[0] ||
-                    doc.getElementsByTagName(
-                        "wfs:FeatureCollection"
-                    )[0] ||
-                    doc.getElementsByTagName(
-                        "FeatureCollection"
-                    )[0];
+                    doc.getElementsByTagName("wfs:FeatureCollection")[0] ||
+                    doc.getElementsByTagName("FeatureCollection")[0];
 
                 if (!featureCollection) {
                     throw new Error("FeatureCollection introuvable");
                 }
 
-                let count = featureCollection.getAttribute(
-                    "numberMatched"
-                );
+                let count = featureCollection.getAttribute("numberMatched");
 
                 if (count === null || count === "") {
-                    count = featureCollection.getAttribute(
-                        "numberOfFeatures"
-                    );
+                    count = featureCollection.getAttribute("numberOfFeatures");
                 }
 
                 if (
@@ -138,8 +123,7 @@ mviewer.customControls.asso_appel_commun = (function () {
 
     const selectedProjects = new Map();
 
-    const storageKey =
-        "mviewer-asso-appel-commun-selection";
+    const storageKey = "mviewer-asso-appel-commun-selection";
 
 
     function loadSelection() {
@@ -207,9 +191,7 @@ mviewer.customControls.asso_appel_commun = (function () {
 
     function getProjectTitle(properties, featureKey) {
 
-        const candidates = [
-            "intitule_projet"
-        ];
+        const candidates = ["intitule_projet"];
 
         for (const field of candidates) {
 
@@ -306,19 +288,12 @@ mviewer.customControls.asso_appel_commun = (function () {
 
     function renderSelectedProjects() {
 
-        const resultsList = document.getElementById(
-            "asso-results-list"
-        );
-
-        const resultsContent = document.getElementById(
-            "asso-results-content"
-        );
+        const resultsList = document.getElementById("asso-results-list");
+        const resultsContent = document.getElementById("asso-results-content");
 
         if (!resultsList || !resultsContent) return;
 
-        let selectionPanel = document.getElementById(
-            "asso-selection-panel"
-        );
+        let selectionPanel = document.getElementById("asso-selection-panel");
 
         if (!selectionPanel) {
 
@@ -327,10 +302,7 @@ mviewer.customControls.asso_appel_commun = (function () {
             selectionPanel.id = "asso-selection-panel";
             selectionPanel.className = "asso-selection-panel";
 
-            selectionPanel.setAttribute(
-                "aria-live",
-                "polite"
-            );
+            selectionPanel.setAttribute("aria-live", "polite");
 
             resultsList.appendChild(selectionPanel);
         }
@@ -360,36 +332,18 @@ mviewer.customControls.asso_appel_commun = (function () {
 
         selectedProjects.forEach(project => {
 
-            const item = createTextElement(
-                "div",
-                "asso-project"
-            );
+            const item = createTextElement("div", "asso-project");
 
             item.appendChild(
-                createTextElement(
-                    "strong",
-                    "",
-                    project.title
-                )
+                createTextElement("strong", "", project.title)
             );
 
             const details = [];
 
-            if (project.association) {
-                details.push(project.association);
-            }
-
-            if (project.commune) {
-                details.push(project.commune);
-            }
-
-            if (project.edition) {
-                details.push("Édition " + project.edition);
-            }
-
-            if (project.domaine) {
-                details.push(project.domaine);
-            }
+            if (project.association) details.push(project.association);
+            if (project.commune) details.push(project.commune);
+            if (project.edition) details.push("Édition " + project.edition);
+            if (project.domaine) details.push(project.domaine);
 
             if (details.length) {
 
@@ -442,11 +396,7 @@ mviewer.customControls.asso_appel_commun = (function () {
         );
 
         exportButton.type = "button";
-
-        exportButton.addEventListener(
-            "click",
-            exportSelectionCsv
-        );
+        exportButton.addEventListener("click", exportSelectionCsv);
 
         actions.appendChild(exportButton);
 
@@ -485,9 +435,7 @@ mviewer.customControls.asso_appel_commun = (function () {
 
     function renderCurrentResults() {
 
-        const content = document.getElementById(
-            "asso-results-content"
-        );
+        const content = document.getElementById("asso-results-content");
 
         if (!content) return;
 
@@ -511,44 +459,22 @@ mviewer.customControls.asso_appel_commun = (function () {
         currentFeatures.forEach(feature => {
 
             const properties = feature.properties || {};
-
             const key = getFeatureKey(feature);
 
-            const project = getProjectSummary(
-                properties,
-                key
-            );
+            const project = getProjectSummary(properties, key);
 
-            const item = createTextElement(
-                "div",
-                "asso-project"
-            );
+            const item = createTextElement("div", "asso-project");
 
             item.appendChild(
-                createTextElement(
-                    "strong",
-                    "",
-                    project.title
-                )
+                createTextElement("strong", "", project.title)
             );
 
             const details = [];
 
-            if (project.association) {
-                details.push(project.association);
-            }
-
-            if (project.commune) {
-                details.push(project.commune);
-            }
-
-            if (project.edition) {
-                details.push("Édition " + project.edition);
-            }
-
-            if (project.domaine) {
-                details.push(project.domaine);
-            }
+            if (project.association) details.push(project.association);
+            if (project.commune) details.push(project.commune);
+            if (project.edition) details.push("Édition " + project.edition);
+            if (project.domaine) details.push(project.domaine);
 
             if (details.length) {
 
@@ -571,7 +497,6 @@ mviewer.customControls.asso_appel_commun = (function () {
             );
 
             addButton.type = "button";
-
             addButton.disabled = selectedProjects.has(key);
 
             addButton.addEventListener("click", () => {
@@ -600,14 +525,11 @@ mviewer.customControls.asso_appel_commun = (function () {
 
     function fetchCurrentResults() {
 
-        const content = document.getElementById(
-            "asso-results-content"
-        );
+        const content = document.getElementById("asso-results-content");
 
         if (!content) return Promise.resolve();
 
         content.setAttribute("aria-busy", "true");
-
         content.textContent = "Chargement des projets…";
 
         return fetch(getWfsUrl())
@@ -625,11 +547,9 @@ mviewer.customControls.asso_appel_commun = (function () {
             .then(data => {
 
                 if (!data || !Array.isArray(data.features)) {
-
                     throw new Error(
                         "Réponse GeoJSON invalide : tableau features absent."
                     );
-
                 }
 
                 currentFeatures = data.features;
@@ -679,27 +599,22 @@ mviewer.customControls.asso_appel_commun = (function () {
 
     function exportSelectionCsv() {
 
-        const rows = [
-
-            [
-                "Intitulé du projet",
-                "Association porteuse",
-                "Commune",
-                "Édition",
-                "Thématique",
-                "Adresse",
-                "Bénéficiaire",
-                "Subvention",
-                "Rayonnement",
-                "Identifiant"
-            ]
-
-        ];
+        const rows = [[
+            "Intitulé du projet",
+            "Association porteuse",
+            "Commune",
+            "Édition",
+            "Thématique",
+            "Adresse",
+            "Bénéficiaire",
+            "Subvention",
+            "Rayonnement",
+            "Identifiant"
+        ]];
 
         selectedProjects.forEach(project => {
 
             rows.push([
-
                 project.title,
                 project.association,
                 project.commune,
@@ -710,22 +625,16 @@ mviewer.customControls.asso_appel_commun = (function () {
                 project.subvention,
                 project.rayonnement,
                 project.key
-
             ]);
 
         });
 
         const csv = "\uFEFF" + rows.map(row =>
-
             row.map(value =>
-
                 '"' +
-                String(value == null ? "" : value)
-                    .replace(/"/g, '""') +
+                String(value == null ? "" : value).replace(/"/g, '""') +
                 '"'
-
             ).join(";")
-
         ).join("\r\n");
 
         const blob = new Blob(
@@ -734,18 +643,13 @@ mviewer.customControls.asso_appel_commun = (function () {
         );
 
         const url = URL.createObjectURL(blob);
-
         const link = document.createElement("a");
 
         link.href = url;
-
-        link.download =
-            "ma_selection_projets_associations.csv";
+        link.download = "ma_selection_projets_associations.csv";
 
         document.body.appendChild(link);
-
         link.click();
-
         link.remove();
 
         URL.revokeObjectURL(url);
@@ -776,46 +680,32 @@ mviewer.customControls.asso_appel_commun = (function () {
 
     function initModalEvents() {
 
-        const modal = document.getElementById(
-            "asso-results-modal"
-        );
+        const modal = document.getElementById("asso-results-modal");
 
         if (!modal) return;
 
-        // Éviter les écouteurs en double si init() est rappelé
         if (modalKeydownHandler) {
-            document.removeEventListener(
-                "keydown",
-                modalKeydownHandler
-            );
+            document.removeEventListener("keydown", modalKeydownHandler);
         }
 
         if (modalClickHandler) {
-            modal.removeEventListener(
-                "click",
-                modalClickHandler
-            );
+            modal.removeEventListener("click", modalClickHandler);
         }
 
 
-        // Gestion clavier : Échap et navigation du focus
         modalKeydownHandler = function (event) {
 
             if (modal.hidden) return;
 
-            // Fermeture avec Échap
             if (event.key === "Escape") {
 
                 event.preventDefault();
 
-                mviewer.customControls[
-                    _idlayer
-                ].closeResults();
+                mviewer.customControls[_idlayer].closeResults();
 
                 return;
             }
 
-            // Gestion du focus avec Tab
             if (event.key === "Tab") {
 
                 const focusableElements =
@@ -827,9 +717,7 @@ mviewer.customControls.asso_appel_commun = (function () {
                 }
 
                 const firstElement = focusableElements[0];
-
-                const lastElement =
-                    focusableElements[focusableElements.length - 1];
+                const lastElement = focusableElements[focusableElements.length - 1];
 
                 if (
                     event.shiftKey &&
@@ -837,7 +725,6 @@ mviewer.customControls.asso_appel_commun = (function () {
                 ) {
 
                     event.preventDefault();
-
                     lastElement.focus();
 
                 } else if (
@@ -846,7 +733,6 @@ mviewer.customControls.asso_appel_commun = (function () {
                 ) {
 
                     event.preventDefault();
-
                     firstElement.focus();
 
                 }
@@ -855,29 +741,18 @@ mviewer.customControls.asso_appel_commun = (function () {
 
         };
 
-        document.addEventListener(
-            "keydown",
-            modalKeydownHandler
-        );
+        document.addEventListener("keydown", modalKeydownHandler);
 
 
-        // Fermeture lors d'un clic sur l'arrière-plan
         modalClickHandler = function (event) {
 
             if (event.target === modal) {
-
-                mviewer.customControls[
-                    _idlayer
-                ].closeResults();
-
+                mviewer.customControls[_idlayer].closeResults();
             }
 
         };
 
-        modal.addEventListener(
-            "click",
-            modalClickHandler
-        );
+        modal.addEventListener("click", modalClickHandler);
     }
 
 
@@ -894,7 +769,6 @@ mviewer.customControls.asso_appel_commun = (function () {
 
     return {
 
-
         // --------------------------------------------------
         // Initialisation
         // --------------------------------------------------
@@ -902,57 +776,39 @@ mviewer.customControls.asso_appel_commun = (function () {
         init: function () {
 
             const _html = [];
-
             let filters = [];
 
             if (_layer.ccfilters && _layer.ccfilters.filter) {
 
                 if (!Array.isArray(_layer.ccfilters.filter)) {
-
-                    _layer.ccfilters.filter = [
-                        _layer.ccfilters.filter
-                    ];
-
+                    _layer.ccfilters.filter = [_layer.ccfilters.filter];
                 }
 
                 if (_layer.ccfilters.logicaloperator) {
-
-                    logicalOperator =
-                        _layer.ccfilters.logicaloperator;
-
+                    logicalOperator = _layer.ccfilters.logicaloperator;
                 }
 
                 if (_layer.ccfilters.nofilterlabel) {
-
-                    noFilterLabel =
-                        _layer.ccfilters.nofilterlabel;
-
+                    noFilterLabel = _layer.ccfilters.nofilterlabel;
                 }
 
                 filters = _layer.ccfilters.filter.map(function (f) {
 
                     return {
-
                         label: f.label,
-
                         field: f.field,
-
                         values: f.values.split(","),
-
                         multiple: (
                             f.multiselection &&
                             f.multiselection === "true"
                         )
-
                     };
 
                 });
 
             } else {
 
-                console.log(
-                    `ccfilters manquant pour ${_idlayer}`
-                );
+                console.log(`ccfilters manquant pour ${_idlayer}`);
 
             }
 
@@ -963,19 +819,11 @@ mviewer.customControls.asso_appel_commun = (function () {
                 const options = [];
 
                 if (!f.multiple) {
-
-                    options.push(
-                        `<option>${noFilterLabel}</option>`
-                    );
-
+                    options.push(`<option>${noFilterLabel}</option>`);
                 }
 
                 f.values.forEach(function (v) {
-
-                    options.push(
-                        `<option>${v.trim()}</option>`
-                    );
-
+                    options.push(`<option>${v.trim()}</option>`);
                 });
 
 
@@ -1014,8 +862,8 @@ mviewer.customControls.asso_appel_commun = (function () {
 
                 <div class="form-group"
                      style="
-                        margin: 15px 5px;
-                        padding: 12px;
+                        margin: 0 !important;
+                        padding: 6px 10px !important;
                         background: #f2f4f6;
                         border-radius: 5px;
                         text-align: center;
@@ -1029,9 +877,9 @@ mviewer.customControls.asso_appel_commun = (function () {
                         id="asso-result-count"
                         aria-live="polite"
                         style="
-                            font-size: 22px;
+                            font-size: 14px;
                             font-weight: bold;
-                            color: #387c65;
+                            color: #56B4E9;
                             margin-left: 8px;
                         ">
                         Calcul...
@@ -1043,14 +891,23 @@ mviewer.customControls.asso_appel_commun = (function () {
 
 
             // Bouton de réinitialisation
+            // ESPACEMENT REDUIT
             _html.push(`
 
-                <div class="form-group text-center"
-                     style="margin-top:15px;">
+                <div class="asso-reset-wrapper"
+                     style="
+                        margin: 2px 0 0 0 !important;
+                        padding: 0 !important;
+                        text-align: center;
+                     ">
 
                     <button
                         type="button"
                         class="btn btn-default"
+                        style="
+                            margin: 0 !important;
+                            padding: 4px 10px !important;
+                        "
                         onclick="mviewer.customControls.${_idlayer}.resetFilters();">
 
                         Réinitialiser les filtres
@@ -1081,12 +938,7 @@ mviewer.customControls.asso_appel_commun = (function () {
                 );
 
                 if (filterList) {
-
-                    filterList.insertAdjacentHTML(
-                        "beforeend",
-                        _html.join("\n")
-                    );
-
+                    filterList.insertAdjacentHTML("beforeend", _html.join("\n"));
                 }
 
             }
@@ -1095,10 +947,8 @@ mviewer.customControls.asso_appel_commun = (function () {
             // Initialisation de la modale
             initModalEvents();
 
-
             // Comptage initial
             updateResultCount();
-
 
             // Affichage de la sélection sauvegardée
             renderSelectedProjects();
@@ -1114,20 +964,13 @@ mviewer.customControls.asso_appel_commun = (function () {
 
             const _filter = [];
 
-            const filterContainer = element.closest(
-                ".cql-filter-list"
-            );
+            const filterContainer = element.closest(".cql-filter-list");
 
-            filterContainer.querySelectorAll(
-                ".cql-filter"
-            ).forEach(function (q) {
+            filterContainer.querySelectorAll(".cql-filter").forEach(function (q) {
 
                 const values = Array.from(q.selectedOptions)
-
                     .map(o => o.value.trim())
-
                     .filter(v => v && v !== noFilterLabel);
-
 
                 if (values.length === 1) {
 
@@ -1151,46 +994,26 @@ mviewer.customControls.asso_appel_commun = (function () {
 
 
             const layer = _layer.layer;
-
             const source = layer.getSource();
-
             const params = source.getParams();
 
             params.t = Date.now();
 
-
             if (_filter.length > 0) {
-
-                params.CQL_FILTER = _filter.join(
-                    ` ${logicalOperator} `
-                );
-
+                params.CQL_FILTER = _filter.join(` ${logicalOperator} `);
             } else {
-
                 delete params.CQL_FILTER;
-
             }
 
-
-            // Mise à jour de la carte
             source.updateParams(params);
-
             source.changed();
 
-
-            // Mise à jour du compteur
             updateResultCount();
 
-
-            // Actualisation de la liste si la modale est ouverte
-            const modal = document.getElementById(
-                "asso-results-modal"
-            );
+            const modal = document.getElementById("asso-results-modal");
 
             if (modal && !modal.hidden) {
-
                 fetchCurrentResults();
-
             }
 
         },
@@ -1202,15 +1025,11 @@ mviewer.customControls.asso_appel_commun = (function () {
 
         resetFilters: function () {
 
-            const container = document.querySelector(
-                ".cql-filter-list"
-            );
+            const container = document.querySelector(".cql-filter-list");
 
             if (!container) return;
 
-            container.querySelectorAll(
-                "select.cql-filter"
-            ).forEach(select => {
+            container.querySelectorAll("select.cql-filter").forEach(select => {
 
                 if (select.multiple) {
 
@@ -1226,16 +1045,10 @@ mviewer.customControls.asso_appel_commun = (function () {
 
             });
 
-
-            // Une seule mise à jour après réinitialisation
-            const firstFilter = container.querySelector(
-                "select.cql-filter"
-            );
+            const firstFilter = container.querySelector("select.cql-filter");
 
             if (firstFilter) {
-
                 this.filter(firstFilter);
-
             }
 
             console.log("Reset filtres OK");
@@ -1249,54 +1062,27 @@ mviewer.customControls.asso_appel_commun = (function () {
 
         toggleResults: function () {
 
-            const modal = document.getElementById(
-                "asso-results-modal"
-            );
-
-            const button = document.getElementById(
-                "asso-show-results"
-            );
-
-            const closeButton = document.getElementById(
-                "asso-close-results"
-            );
+            const modal = document.getElementById("asso-results-modal");
+            const button = document.getElementById("asso-show-results");
+            const closeButton = document.getElementById("asso-close-results");
 
             if (!modal) return;
 
-
-            // Si la modale est déjà ouverte, on la ferme
             if (!modal.hidden) {
-
                 this.closeResults();
-
                 return;
-
             }
 
-
-            // Ouverture
             modal.hidden = false;
 
-
             if (button) {
-
-                button.setAttribute(
-                    "aria-expanded",
-                    "true"
-                );
-
+                button.setAttribute("aria-expanded", "true");
             }
 
-
-            // Chargement des projets
             fetchCurrentResults();
 
-
-            // Placement du focus sur le bouton de fermeture
             if (closeButton) {
-
                 closeButton.focus();
-
             }
 
         },
@@ -1308,29 +1094,16 @@ mviewer.customControls.asso_appel_commun = (function () {
 
         closeResults: function () {
 
-            const modal = document.getElementById(
-                "asso-results-modal"
-            );
-
-            const button = document.getElementById(
-                "asso-show-results"
-            );
+            const modal = document.getElementById("asso-results-modal");
+            const button = document.getElementById("asso-show-results");
 
             if (!modal) return;
 
-
-            // Fermeture
             modal.hidden = true;
-
 
             if (button) {
 
-                button.setAttribute(
-                    "aria-expanded",
-                    "false"
-                );
-
-                // Restitution du focus au bouton d'ouverture
+                button.setAttribute("aria-expanded", "false");
                 button.focus();
 
             }
@@ -1344,28 +1117,18 @@ mviewer.customControls.asso_appel_commun = (function () {
 
         destroy: function () {
 
-            const modal = document.getElementById(
-                "asso-results-modal"
-            );
+            const modal = document.getElementById("asso-results-modal");
 
             if (modalKeydownHandler) {
 
-                document.removeEventListener(
-                    "keydown",
-                    modalKeydownHandler
-                );
-
+                document.removeEventListener("keydown", modalKeydownHandler);
                 modalKeydownHandler = null;
 
             }
 
             if (modal && modalClickHandler) {
 
-                modal.removeEventListener(
-                    "click",
-                    modalClickHandler
-                );
-
+                modal.removeEventListener("click", modalClickHandler);
                 modalClickHandler = null;
 
             }
