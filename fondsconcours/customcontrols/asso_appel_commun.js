@@ -95,51 +95,6 @@ mviewer.customControls.asso_appel_commun = (function () {
   }
 
   // --------------------------------------------------
-  // Liste et sélection des projets
-  // --------------------------------------------------
-
-  function getFeatureKey(feature) {
-    const properties = feature.properties || {};
-
-    return String(
-      properties.id !== undefined && properties.id !== null
-        ? properties.id
-        : feature.id || JSON.stringify(properties),
-    );
-  }
-
-  function getProjectTitle(properties, featureKey) {
-    const candidates = ["intitule_projet"];
-
-    for (const field of candidates) {
-      if (
-        properties[field] !== undefined &&
-        properties[field] !== null &&
-        String(properties[field]).trim() !== ""
-      ) {
-        return String(properties[field]);
-      }
-    }
-
-    return "Projet " + featureKey;
-  }
-
-  function getProjectSummary(properties, featureKey) {
-    return {
-      key: featureKey,
-      title: getProjectTitle(properties, featureKey),
-      association: properties.porte_par || "",
-      commune: properties.nom_commune || "",
-      edition: properties.edition || "",
-      domaine: properties.domaine || "",
-      adresse: properties.adresse || "",
-      beneficiaire: properties.comm_beneficiaire || "",
-      subvention: properties.subvention ?? "",
-      rayonnement: properties.rayonnement || properties.rayon || "",
-    };
-  }
-
-  // --------------------------------------------------
   // Construction de l'URL WFS
   // --------------------------------------------------
 
@@ -209,24 +164,28 @@ mviewer.customControls.asso_appel_commun = (function () {
       return;
     }
 
-    content.removeAttribute("aria-live");
-
     currentFeatures.forEach((feature) => {
       const properties = feature.properties || {};
-      const key = getFeatureKey(feature);
+      const key = String(
+        properties.id !== undefined && properties.id !== null
+          ? properties.id
+          : feature.id || JSON.stringify(properties),
+      );
 
-      const project = getProjectSummary(properties, key);
+      let title = "Projet " + key;
+      if (properties.intitule_projet) {
+        title = String(properties.intitule_projet);
+      }
 
       const item = createTextElement("div", "asso-project");
       item.setAttribute("tabindex", "0");
-      item.appendChild(createTextElement("strong", "", project.title));
+      item.appendChild(createTextElement("strong", "", title));
 
       const details = [];
-
-      if (project.association) details.push(project.association);
-      if (project.commune) details.push(project.commune);
-      if (project.edition) details.push("Édition " + project.edition);
-      if (project.domaine) details.push(project.domaine);
+      if (properties.porte_par) details.push(properties.porte_par);
+      if (properties.nom_commune) details.push(properties.nom_commune);
+      if (properties.edition) details.push("Édition " + properties.edition);
+      if (properties.domaine) details.push(properties.domaine);
 
       if (details.length) {
         item.appendChild(
@@ -289,71 +248,6 @@ mviewer.customControls.asso_appel_commun = (function () {
         content.textContent =
           "Impossible de charger les projets. Vérifiez la disponibilité du service WFS et le format GeoJSON.";
       });
-  }
-
-  // --------------------------------------------------
-  // Export CSV de la sélection
-  // --------------------------------------------------
-
-  function exportSelectionCsv() {
-    const rows = [
-      [
-        "Intitulé du projet",
-        "Association porteuse",
-        "Commune",
-        "Édition",
-        "Thématique",
-        "Adresse",
-        "Bénéficiaire",
-        "Subvention",
-        "Rayonnement",
-        "Identifiant",
-      ],
-    ];
-
-    selectedProjects.forEach((project) => {
-      rows.push([
-        project.title,
-        project.association,
-        project.commune,
-        project.edition,
-        project.domaine,
-        project.adresse,
-        project.beneficiaire,
-        project.subvention,
-        project.rayonnement,
-        project.key,
-      ]);
-    });
-
-    const csv =
-      "\uFEFF" +
-      rows
-        .map((row) =>
-          row
-            .map(
-              (value) =>
-                '"' +
-                String(value == null ? "" : value).replace(/"/g, '""') +
-                '"',
-            )
-            .join(";"),
-        )
-        .join("\r\n");
-
-    const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
-
-    const url = URL.createObjectURL(blob);
-    const link = document.createElement("a");
-
-    link.href = url;
-    link.download = "ma_selection_projets_associations.csv";
-
-    document.body.appendChild(link);
-    link.click();
-    link.remove();
-
-    URL.revokeObjectURL(url);
   }
 
   // --------------------------------------------------
