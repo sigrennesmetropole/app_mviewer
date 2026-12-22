@@ -78,7 +78,7 @@
 			       type="wms"
 			       url="https://public.sig.rennesmetropole.fr/geoserver/trp_statio/ows"
 			       visible="true"
-			       style="v_parking_usage_parc_relais"
+			       style="v_parking_parc_relais_mv"
 			       filter="usage = 'Parc relais' and etat = 'Existant' and nb_pl_covoit > 0 "
 			      
 			       infoformat="application/vnd.ogc.gml" 
@@ -127,7 +127,7 @@
 			       type="wms"
 			       url="https://public.sig.rennesmetropole.fr/geoserver/trp_statio/ows"
 			       visible="true"
-			       style="v_parking_usage_covoiturage"
+			       style="v_parking_covoiturage_mv"
 			       filter="usage = 'Aire de covoiturage' and etat = 'Existant' and nb_pl_covoit > 0" 
    				   infoformat="application/vnd.ogc.gml" 
 			       metadata="undefined"
