@@ -151,35 +151,32 @@ mviewer.customControls.asso_appel_commun = (function () {
 
   function renderCurrentResults() {
     const content = document.getElementById("asso-results-content");
-
     if (!content) return;
-
     content.replaceChildren();
 
     if (!currentFeatures.length) {
       content.appendChild(
-        createTextElement("p", "", "Aucun projet correspondant aux filtres."),
+        createTextElement(
+          "p",
+          "alert alert-info",
+          "Aucun projet correspondant aux filtres.",
+        ),
       );
-
       return;
     }
 
     currentFeatures.forEach((feature) => {
       const properties = feature.properties || {};
       const key = String(
-        properties.id !== undefined && properties.id !== null
-          ? properties.id
-          : feature.id || JSON.stringify(properties),
+        properties.id ?? feature.id ?? JSON.stringify(properties),
       );
+      let title = properties.intitule_projet || "Projet " + key;
 
-      let title = "Projet " + key;
-      if (properties.intitule_projet) {
-        title = String(properties.intitule_projet);
-      }
-
-      const item = createTextElement("div", "asso-project");
+      const item = createTextElement("div", "card mb-2 asso-project");
       item.setAttribute("tabindex", "0");
-      item.appendChild(createTextElement("strong", "", title));
+
+      const cardBody = createTextElement("div", "card-body");
+      cardBody.appendChild(createTextElement("h6", "card-title", title));
 
       const details = [];
       if (properties.porte_par) details.push(properties.porte_par);
@@ -188,11 +185,12 @@ mviewer.customControls.asso_appel_commun = (function () {
       if (properties.domaine) details.push(properties.domaine);
 
       if (details.length) {
-        item.appendChild(
-          createTextElement("div", "asso-project-detail", details.join(" · ")),
+        cardBody.appendChild(
+          createTextElement("p", "card-text text-muted", details.join(" · ")),
         );
       }
 
+      item.appendChild(cardBody);
       content.appendChild(item);
     });
   }
@@ -216,7 +214,6 @@ mviewer.customControls.asso_appel_commun = (function () {
 
         return response.json();
       })
-
       .then((data) => {
         if (!data || !Array.isArray(data.features)) {
           throw new Error(
@@ -241,7 +238,6 @@ mviewer.customControls.asso_appel_commun = (function () {
           );
         }
       })
-
       .catch((error) => {
         console.error("Erreur lors de la récupération des projets :", error);
 
@@ -299,103 +295,41 @@ mviewer.customControls.asso_appel_commun = (function () {
         f.values.forEach(function (v) {
           options.push(`<option>${v.trim()}</option>`);
         });
-
-        _html.push(`
-
+        _html.push(
+          `
                     <div class="form-group">
-
-                        <label for="${_idlayer}-${f.field}">
-                            ${f.label} :
-                        </label>
-
+                        <label for="${_idlayer}-${f.field}">${f.label} :</label>
                         <div class="col-md-10 col-md-offset-1">
-
-                            <select
-                                ${f.multiple ? "multiple" : ""}
+                            <select ${f.multiple ? "multiple" : ""}
                                 id="${_idlayer}-${f.field}"
                                 data-source="${f.field}"
                                 class="form-control cql-filter"
                                 onchange="mviewer.customControls.${_idlayer}.filter(this);">
-
                                 ${options.join("")}
-
                             </select>
-
                         </div>
-
                     </div>
-
-                `);
+                `,
+        );
       });
 
-      // Compteur de résultats
-      _html.push(`
-
-                <div class="form-group"
-                     style="
-                        margin: 0 !important;
-                        padding: 6px 10px !important;
-                        background: #f2f4f6;
-                        border-radius: 5px;
-                        text-align: center;
-                     ">
-
-                    <span style="font-size:14px;">
-                        Nombre de projets :
-                    </span>
-
-                    <span
-                        id="asso-result-count"
-                        aria-live="polite"
-                        style="
-                            font-size: 14px;
-                            font-weight: bold;
-                            color: #56B4E9;
-                            margin-left: 8px;
-                        ">
+      _html.push(
+        `
+                <div class="alert alert-light mb-2 text-center">
+                    <span>Nombre de projets :</span>
+                    <span id="asso-result-count" aria-live="polite" class="font-weight-bold text-primary">
                         Calcul...
                     </span>
-
                 </div>
+                
+            `,
+      );
 
-            `);
-
-      // Bouton de réinitialisation
-      // ESPACEMENT REDUIT
-      _html.push(`
-
-                <div class="asso-reset-wrapper"
-                     style="
-                        margin: 2px 0 0 0 !important;
-                        padding: 0 !important;
-                        text-align: center;
-                     ">
-
-                    <button
-                        type="button"
-                        class="btn btn-default"
-                        style="
-                            margin: 0 !important;
-                            padding: 4px 10px !important;
-                        "
-                        onclick="mviewer.customControls.${_idlayer}.resetFilters();">
-
-                        Réinitialiser les filtres
-
-                    </button>
-
-                </div>
-
-            `);
-
-      // Insertion des filtres dans le custom control
       const container = document.querySelector(".cql-filter-list>style");
-
       if (container) {
         container.insertAdjacentHTML("afterend", _html.join("\n"));
       } else {
         const filterList = document.querySelector(".cql-filter-list");
-
         if (filterList) {
           filterList.insertAdjacentHTML("beforeend", _html.join("\n"));
         }
@@ -478,8 +412,6 @@ mviewer.customControls.asso_appel_commun = (function () {
       if (firstFilter) {
         this.filter(firstFilter);
       }
-
-      console.log("Reset filtres OK");
     },
 
     // --------------------------------------------------
