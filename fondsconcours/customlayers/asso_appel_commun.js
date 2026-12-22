@@ -1,10 +1,10 @@
 mviewer.customLayers.asso_appel_commun = (function () {
-  let data_url =
+  const data_url =
     "https://public.sig.rennesmetropole.fr/geoserver/wfs?service=WFS&version=1.0.0&request=GetFeature&typeNames=eq_autres:asso_appel_commun&outputFormat=application/json&srsname=EPSG:3857";
-  let markercolor = "#439147";
+  const markercolor = "#439147";
 
   function pctStyle() {
-    let style = new ol.style.Style({
+    const style = new ol.style.Style({
       image: new ol.style.Icon({
         color: markercolor,
         crossOrigin: "anonymous",
@@ -16,7 +16,7 @@ mviewer.customLayers.asso_appel_commun = (function () {
     return [style];
   }
 
-  let dataLayer = new ol.layer.Vector({
+  const dataLayer = new ol.layer.Vector({
     source: new ol.source.Vector({
       url: data_url,
       format: new ol.format.GeoJSON(),
@@ -29,7 +29,7 @@ mviewer.customLayers.asso_appel_commun = (function () {
             // nettoie la layer
             mviewer.getLayer("asso_appel_commun").layer.getSource().clear();
             // charge les features
-            let features = dataLayer.getSource().getFormat().readFeatures(r);
+            const features = dataLayer.getSource().getFormat().readFeatures(r);
             dataLayer.getSource().addFeatures(features);
           });
       },
