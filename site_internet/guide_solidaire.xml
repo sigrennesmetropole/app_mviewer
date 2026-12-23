@@ -218,8 +218,8 @@
 			       tiled="true"
 			       visible="true"
 			       style="eq_educ:guide_solidarite_transparent_mv"
-
-			       showintoc="true"
+			       legend="false"
+			       showintoc="false"
 			       expanded="true"
 			       infoformat="application/vnd.ogc.gml"
 			       queryable="true"
