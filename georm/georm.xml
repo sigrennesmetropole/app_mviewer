@@ -124,7 +124,7 @@
                 metadata="undefined"
                 queryable="true"
                 featurecount="5"
-                style="trp_statio:georm_pmr"
+                style="trp_station:v_stationnement_reserve_pmr"
                 infopanel="right-panel"><template url="apps/georm/templates/georm_stationnement_reserve.mst"></template>
             </layer>
             <layer
@@ -138,7 +138,7 @@
                 metadata="undefined"
                 queryable="true"
                 featurecount="5"
-                style="trp_statio:georm_specifique"
+                style="trp_station:v_stationnement_reserve_specifique"
                 infopanel="right-panel"><template url="apps/georm/templates/georm_stationnement_reserve.mst"></template>
             </layer>
             <layer
@@ -152,7 +152,7 @@
                 metadata="undefined"
                 queryable="true"
                 featurecount="5"
-                style="trp_statio:georm_securite"
+                style="trp_station:v_stationnement_reserve_securite"
                 infopanel="right-panel"><template url="apps/georm/templates/georm_stationnement_reserve.mst"></template>
             </layer>
             <layer
@@ -166,7 +166,7 @@
                 metadata="undefined"
                 queryable="true"
                 featurecount="5"
-                style="trp_statio:georm_reserve"
+                style="trp_station:v_stationnement_reserve_autres"
                 infopanel="right-panel"><template url="apps/georm/templates/georm_stationnement_reserve.mst"></template>
             </layer>
         </theme>
