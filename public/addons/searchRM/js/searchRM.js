@@ -6,7 +6,7 @@ var searchRM = (function () {
   var apiRVAKey = "";
   var apiSitesOrgkey = "";
   let restrictionInsee;
-  var apiRvaBaseUrl = "https://api-rva.sig.rennesmetropole.fr/";
+  const apiRvaBaseUrl = "https://api-rva-test.sig.rennesmetropole.fr/";
   var apiSitesOrg = "https://api-sitesorg.sig.rennesmetropole.fr/v1/";
   var laneData =
     "https://public.sig.rennesmetropole.fr/geoserver/ows?service=WFS&version=1.0.0&request=GetFeature&typeName=v_troncon_denom&outputFormat=application%2Fjson&srsname=EPSG:3948&CQL_FILTER=id_voie=";
@@ -329,17 +329,20 @@ var searchRM = (function () {
         return;
       }
 
-      var hasAnyResult = restrictedResult.some(function (element) {
+      const hasAnyResult = restrictedResult.some(function (element) {
         var lanes = element.result.rva && element.result.rva.answer.lanes;
         var addresses =
           element.result.rva && element.result.rva.answer.addresses;
         var cities = element.result.rva && element.result.rva.answer.cities;
-        var organismes =
+        const districts =
+          element.result.rva && element.result.rva.answer.districts;
+        const organismes =
           element.categoryName === "Organismes" &&
           Array.isArray(element.result) &&
           element.result.length > 0;
         return (
           (lanes && lanes.length > 0) ||
+          (districts && districts.length > 0) ||
           (addresses && addresses.length > 0) ||
           (cities && cities.length > 0) ||
           organismes
@@ -405,6 +408,15 @@ var searchRM = (function () {
           params.set("epsg", "3948");
           params.set("cmd", "getlanes");
           params.set("insee", restrictionInsee || "all");
+          params.set("query", value);
+          break;
+        case "Quartiers":
+          url = apiRvaBaseUrl;
+          params.set("key", apiRVAKey);
+          params.set("version", "1.0");
+          params.set("format", "json");
+          params.set("epsg", "3948");
+          params.set("cmd", "getdistricts");
           params.set("query", value);
           break;
         case "Adresses":
@@ -578,6 +590,20 @@ var searchRM = (function () {
               elem.y,
             ]);
             itemsHtml += `" onclick="searchRM.displayLocationMarker(${coordNewProj[0]},${coordNewProj[1]},${data.zoom},${queryMapOnClick}, 'EPSG:4326');\">${elem.addr3}</a>`;
+            nbItems++;
+          });
+          address.push(categoryDataFiltered);
+          break;
+        case "Quartiers":
+          categoryDataFiltered = _filterDistricts(data);
+          categoryDataFiltered.forEach(function (quartier) {
+            itemsHtml += `<a class="geoportail list-group-item autocompleteRmItem" id="autocompleteRmItem_${nbItems}" title="${quartier.nom_total}`;
+            const coordNewProj = proj4(
+              "EPSG:3948",
+              "EPSG:4326",
+              quartier.bbox_center.split(","),
+            );
+            itemsHtml += `" onclick="searchRM.displayLocationMarker(${coordNewProj[0]},${coordNewProj[1]},${data.zoom},${queryMapOnClick}, 'EPSG:4326');\">${quartier.nom_total}</a>`;
             nbItems++;
           });
           address.push(categoryDataFiltered);
@@ -841,6 +867,11 @@ var searchRM = (function () {
       lanesFound = lanes;
     }
     return lanesFound.slice(0, lanesData.nbItemDisplay);
+  };
+
+  var _filterDistricts = function (districtsData) {
+    const districts = districtsData.result.rva.answer.districts || [];
+    return districts.slice(0, districtsData.nbItemDisplay);
   };
 
   //permet de filtrer les adresses et les renvoie selon un tri numérique

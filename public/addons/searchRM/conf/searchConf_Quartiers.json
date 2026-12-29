@@ -1,0 +1,22 @@
+{
+  "RVA": true,
+  "SitesOrg": false,
+  "cadastre": false,
+  "queryMapOnClick": false,
+  "searchContent": [
+    {
+      "categoryName": "Quartiers",
+      "searchParameterName": "Rechercher des quartiers",
+      "defaultCheck": true,
+      "nbItemDisplay": 5,
+      "zoom": 15
+    },
+    {
+      "categoryName": "Adresses",
+      "searchParameterName": "Rechercher des adresses",
+      "defaultCheck": true,
+      "nbItemDisplay": 5,
+      "zoom": 17
+    }
+  ]
+}
